@@ -1,23 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { ImageResizer } from "@/components/image-resizer";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Sizeable — Free, Private Image Resizer" },
+      {
+        name: "description",
+        content: "Resize JPG, PNG, and WebP images online for free. Set exact dimensions, adjust quality, and download instantly — your images never leave your device.",
+      },
+      { property: "og:title", content: "Sizeable — Free, Private Image Resizer" },
+      {
+        property: "og:description",
+        content: "The simple way to resize images in your browser. No uploads, no accounts, no watermark.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <ImageResizer />;
 }
